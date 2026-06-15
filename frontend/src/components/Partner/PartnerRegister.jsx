@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { Icons } from "./PartnerIcons";
 import { useTheme, makeS, ThemeToggle } from "./ThemeContext";
 import { sendOtp, registerPartner, lookupUser } from "../../api/auth.api";
@@ -15,7 +16,10 @@ const COMPANY_TYPES = [
   { label: "Other", value: "other" },
 ];
 
-export default function PartnerRegister({ onBack }) {
+export default function PartnerRegister() {
+  const navigate = useNavigate();
+  const onBack = () => navigate('/login');
+  
   const { C } = useTheme();
   const S = makeS(C);
 
@@ -248,8 +252,6 @@ export default function PartnerRegister({ onBack }) {
             <div style={{ fontSize: "13px", color: C.textMid, marginBottom: "16px", lineHeight: 1.6 }}>
               Your partner application has been submitted. Our team will review your KYC and activate your account within 24-48 hours.
             </div>
-
-
 
             <div style={{ background: C.bgSecondary, borderRadius: "12px", padding: "14px 20px", marginBottom: "24px" }}>
               <div style={{ fontSize: "11px", color: C.textLight, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.5px" }}>Your Partner Code</div>
