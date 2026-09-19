@@ -1,28 +1,27 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useTheme } from '../contexts/ThemeContext';
-import { Home, CreditCard, FileText, Users, Plus } from 'lucide-react';
-
-const NavItem = ({ icon, label, active, onClick }) => (
-  <div onClick={onClick} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px', cursor: 'pointer' }}>
-    <div style={{ color: active ? '#6E3FD6' : '#8A8A9E' }}>{icon}</div>
-    <span
-      style={{
-        fontSize: '10px',
-        fontWeight: active ? 600 : 500,
-        color: active ? '#6E3FD6' : '#8A8A9E',
-        whiteSpace: 'nowrap'
-      }}
-    >
-      {label}
-    </span>
-  </div>
-);
+import { 
+  HiOutlineSquares2X2, 
+  HiOutlineDocumentText, 
+  HiOutlinePlus, 
+  HiOutlineUsers, 
+  HiOutlineUser 
+} from 'react-icons/hi2';
 
 export default function PartnerMobileBottomNav() {
   const { C, isDark } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
+  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' ? window.innerWidth < 768 : true);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  if (!isMobile) return null;
 
   const isActive = (path) => {
     if (path === '/partner/dashboard') {
@@ -31,91 +30,151 @@ export default function PartnerMobileBottomNav() {
     return location.pathname.startsWith(path);
   };
 
+  const activeColor = '#2563EB';
+  const inactiveColor = isDark ? '#94A3B8' : '#64748B';
+
   return (
     <div
       style={{
         position: 'fixed',
-        bottom: 0,
-        left: 0,
-        width: '100%',
+        bottom: '10px',
+        left: '10px',
+        right: '10px',
+        zIndex: 9999,
         display: 'flex',
         justifyContent: 'center',
-        zIndex: 1000,
         pointerEvents: 'none'
       }}
     >
       <div
         style={{
           width: '100%',
-          maxWidth: '560px',
-          background: isDark ? C.card : '#FFFFFF',
+          maxWidth: '540px',
+          background: isDark ? '#1E293B' : '#FFFFFF',
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between',
-          paddingLeft: '24px',
-          paddingRight: '24px',
+          justifyContent: 'space-around',
+          padding: '8px 12px',
           pointerEvents: 'auto',
-          borderTop: `1px solid ${isDark ? C.border : '#F3F4F6'}`,
-          height: '72px',
-          boxShadow: '0 -2px 12px rgba(0,0,0,0.08)',
-          borderRadius: '20px 20px 0 0'
+          border: `1px solid ${isDark ? '#334155' : '#E2E8F0'}`,
+          borderRadius: '20px',
+          boxShadow: '0 8px 30px rgba(0,0,0,0.12)',
+          backdropFilter: 'blur(10px)',
+          height: '64px'
         }}
       >
-        <NavItem
-          icon={<Home size={22} />}
-          label="Dashboard"
-          active={isActive('/partner/dashboard')}
+        {/* 1. Dashboard */}
+        <div
           onClick={() => navigate('/partner/dashboard')}
-        />
-        <NavItem
-          icon={<CreditCard size={22} />}
-          label="Credit Card"
-          active={isActive('/partner/credit-cards')}
-          onClick={() => navigate('/partner/credit-cards')}
-        />
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '3px',
+            cursor: 'pointer',
+            flex: 1
+          }}
+        >
+          <div style={{ color: isActive('/partner/dashboard') ? activeColor : inactiveColor }}>
+            <HiOutlineSquares2X2 size={22} />
+          </div>
+          <span style={{ fontSize: '11px', fontWeight: isActive('/partner/dashboard') ? 800 : 600, color: isActive('/partner/dashboard') ? activeColor : inactiveColor }}>
+            Dashboard
+          </span>
+        </div>
 
-        {/* Elevated Central Add Lead Action Button */}
+        {/* 2. Application */}
+        <div
+          onClick={() => navigate('/partner/applications?scope=my')}
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '3px',
+            cursor: 'pointer',
+            flex: 1
+          }}
+        >
+          <div style={{ color: isActive('/partner/applications') ? activeColor : inactiveColor }}>
+            <HiOutlineDocumentText size={22} />
+          </div>
+          <span style={{ fontSize: '11px', fontWeight: isActive('/partner/applications') ? 800 : 600, color: isActive('/partner/applications') ? activeColor : inactiveColor }}>
+            Application
+          </span>
+        </div>
+
+        {/* 3. CENTER ELEVATED CIRCLE BUTTON: Add Lead */}
         <div
           onClick={() => navigate('/partner/sell-and-earn')}
           style={{
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            marginTop: '-28px',
-            cursor: 'pointer'
+            marginTop: '-24px',
+            cursor: 'pointer',
+            flex: 1
           }}
         >
           <div
             style={{
-              width: '52px',
-              height: '52px',
+              width: '50px',
+              height: '50px',
               borderRadius: '50%',
-              background: '#7C4FE0',
+              background: 'linear-gradient(135deg, #2563EB, #1D4ED8)',
+              border: `3px solid ${isDark ? '#1E293B' : '#FFFFFF'}`,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 4px 14px rgba(124,79,224,0.45)'
+              boxShadow: '0 6px 18px rgba(37,99,235,0.45)'
             }}
           >
-            <Plus size={26} color="#FFFFFF" />
+            <HiOutlinePlus size={24} color="#FFFFFF" />
           </div>
-          <span style={{ fontSize: '11px', fontWeight: 600, marginTop: '2px', color: '#8A8A9E' }}>
+          <span style={{ fontSize: '11px', fontWeight: 700, marginTop: '2px', color: isDark ? '#F8FAFC' : '#1E293B' }}>
             Add Lead
           </span>
         </div>
 
-        <NavItem
-          icon={<FileText size={22} />}
-          label="Applications"
-          active={isActive('/partner/applications')}
-          onClick={() => navigate('/partner/applications?scope=my')}
-        />
-        <NavItem
-          icon={<Users size={22} />}
-          label="Team"
-          active={isActive('/partner/team') || isActive('/partner/network')}
+        {/* 4. Team */}
+        <div
           onClick={() => navigate('/partner/team')}
-        />
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '3px',
+            cursor: 'pointer',
+            flex: 1
+          }}
+        >
+          <div style={{ color: isActive('/partner/team') ? activeColor : inactiveColor }}>
+            <HiOutlineUsers size={22} />
+          </div>
+          <span style={{ fontSize: '11px', fontWeight: isActive('/partner/team') ? 800 : 600, color: isActive('/partner/team') ? activeColor : inactiveColor }}>
+            Team
+          </span>
+        </div>
+
+        {/* 5. Profile */}
+        <div
+          onClick={() => navigate('/partner/profile')}
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '3px',
+            cursor: 'pointer',
+            flex: 1
+          }}
+        >
+          <div style={{ color: isActive('/partner/profile') ? activeColor : inactiveColor }}>
+            <HiOutlineUser size={22} />
+          </div>
+          <span style={{ fontSize: '11px', fontWeight: isActive('/partner/profile') ? 800 : 600, color: isActive('/partner/profile') ? activeColor : inactiveColor }}>
+            Profile
+          </span>
+        </div>
+
       </div>
     </div>
   );
